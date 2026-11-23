@@ -5,11 +5,12 @@ The whole tool is one file: `notice-period-calculator.html`.
 
 ## What it does
 
-A compact, single calculator (about 300px tall on desktop, no tabs).
+A compact calculator with no tabs (about 440px tall on desktop), in two parts:
 
-- Inputs: notice period (weeks, months or days), date notice is handed in, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland).
-- Result: the date notice ends, the last working day (only shown if it differs - for example a weekend, bank holiday or holiday used), and the earliest start date for a new job.
-- Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
+1. **When does my notice end?** - inputs: notice period (weeks, months or days), date notice is handed in, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland). Result: the date notice ends, the last working day (only shown if it differs - for example a weekend, bank holiday or holiday used), and the earliest start date for a new job.
+2. **When do I need to resign?** - enter a new job start date. Uses the same notice period and region to show the latest working day to hand in notice. If the start date is too soon, it shows the earliest start if you resign today and how much early release you would need.
+
+Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
 
 ## Rules used (checked against GOV.UK, November 2026)
 
