@@ -5,12 +5,11 @@ The whole tool is one file: `notice-period-calculator.html`.
 
 ## What it does
 
-A compact block (about 470px tall on desktop) with two modes:
+A compact, single calculator (about 300px tall on desktop, no tabs).
 
-- **When can I leave?** - enter the notice period and the hand-in date. Shows the date notice ends, then a Key dates timeline: hand in, last working day (moved back for weekends, bank holidays or holiday used), notice ends, and the earliest start date for a new job.
-- **When should I resign?** - enter a target start date. Shows the latest working day to hand in notice. If the date is too soon, it shows the earliest possible start and how much early release is needed.
-
-Inputs: notice period (weeks, months or days), date, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland). Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
+- Inputs: notice period (weeks, months or days), date notice is handed in, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland).
+- Result: the date notice ends, the last working day (only shown if it differs - for example a weekend, bank holiday or holiday used), and the earliest start date for a new job.
+- Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
 
 ## Rules used (checked against GOV.UK, November 2026)
 
@@ -43,8 +42,8 @@ Suggested placement:
 
 If Google Tag Manager is on the page, the block pushes events to `window.dataLayer`:
 
-- `event: "aw_notice_calculator"` with `awnc_action` = `calculate` (first use) or `mode_change`
-- Also `awnc_mode`, `awnc_audience` and `awnc_notice`.
+- `event: "aw_notice_calculator"` with `awnc_action` = `calculate` (first use)
+- Also `awnc_audience` and `awnc_notice`.
 
 Add a GTM trigger on the custom event `aw_notice_calculator` to send these to GA4.
 
