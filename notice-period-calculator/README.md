@@ -5,25 +5,17 @@ The whole tool is one file: `notice-period-calculator.html`.
 
 ## What it does
 
-Two modes:
+A compact block (about 470px tall on desktop) with two modes:
 
-- **When can I leave?** - enter the notice period and the hand-in date. Shows the date notice ends, the last working day (moved back if notice ends on a weekend or bank holiday), the earliest start date for a new job, and counts of calendar days, working days and bank holidays.
+- **When can I leave?** - enter the notice period and the hand-in date. Shows the date notice ends, then a Key dates timeline: hand in, last working day (moved back for weekends, bank holidays or holiday used), notice ends, and the earliest start date for a new job.
 - **When should I resign?** - enter a target start date. Shows the latest working day to hand in notice. If the date is too soon, it shows the earliest possible start and how much early release is needed.
 
-Extras:
-
-- Holiday offset: uses the holiday days left to show an earlier last working day (if the employer agrees).
-- "What if you negotiate an earlier release?" table (1 week, 2 weeks, 1 month, half of notice).
-- Legal minimum check (optional start date): length of service, statutory notice each way, and a warning if the contract is below the statutory minimum.
-- Region setting for bank holidays (England & Wales, Scotland, Northern Ireland). Live from GOV.UK, with a built-in copy for 2026-2028.
-- Add to calendar (.ics) and copy dates.
-- Tips and a call to action that change with the notice length and audience.
+Inputs: notice period (weeks, months or days), date, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland). Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
 
 ## Rules used (checked against GOV.UK, November 2026)
 
 - Notice runs from the day after it is handed in. N weeks ends on hand-in date + 7N days. N months ends on the same date N months later (or the last day of the month if that date does not exist).
-- Employee resigning: minimum 1 week after 1 month's service.
-- Employer giving notice: 1 week (1 month to 2 years), then 1 week per full year, up to 12 weeks.
+- Employee resigning: minimum 1 week after 1 month's service (shown as a hint under the inputs).
 - Working days: Monday to Friday, not bank holidays.
 
 ## How to add it to a page (uSkinned)
@@ -51,8 +43,8 @@ Suggested placement:
 
 If Google Tag Manager is on the page, the block pushes events to `window.dataLayer`:
 
-- `event: "aw_notice_calculator"` with `awnc_action` = `calculate` (first use), `mode_change`, `calendar`, `copy` or `cta_click`
-- Also `awnc_mode`, `awnc_audience`, `awnc_notice` and `awnc_cta` (on CTA clicks).
+- `event: "aw_notice_calculator"` with `awnc_action` = `calculate` (first use) or `mode_change`
+- Also `awnc_mode`, `awnc_audience` and `awnc_notice`.
 
 Add a GTM trigger on the custom event `aw_notice_calculator` to send these to GA4.
 
