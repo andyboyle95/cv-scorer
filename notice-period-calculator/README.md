@@ -5,10 +5,14 @@ The whole tool is one file: `notice-period-calculator.html`.
 
 ## What it does
 
-A compact calculator with no tabs (about 440px tall on desktop), in two parts:
+A compact calculator (about 430px tall on desktop) with shared inputs at the top and two separate options below:
 
-1. **When does my notice end?** - inputs: notice period (weeks, months or days), date notice is handed in, holiday days left (optional), and bank holiday region (England & Wales, Scotland, Northern Ireland). Result: the date notice ends, the last working day (only shown if it differs - for example a weekend, bank holiday or holiday used), and the earliest start date for a new job.
-2. **When do I need to resign?** - enter a new job start date. Uses the same notice period and region to show the latest working day to hand in notice. If the start date is too soon, it shows the earliest start if you resign today and how much early release you would need.
+- **Shared inputs:** notice period (weeks, months or days) and bank holiday region (England & Wales, Scotland, Northern Ireland), plus a hint on the 1 week legal minimum.
+- **1. When does my notice end?** Enter the hand-in date and holiday days left (optional). Shows the date notice ends, the last working day (only if it differs - for example a weekend, bank holiday or holiday used), and the earliest start date for a new job.
+- **OR**
+- **2. When do I need to resign?** Enter a new job start date. Shows the latest date to hand in notice. If the start date is too soon, it shows the earliest start if you resign today and how much early release you would need.
+
+On desktop the two options sit side by side. On phones they stack, with an OR divider.
 
 Bank holidays come live from GOV.UK, with a built-in copy for 2026-2028.
 
@@ -43,7 +47,7 @@ Suggested placement:
 
 If Google Tag Manager is on the page, the block pushes events to `window.dataLayer`:
 
-- `event: "aw_notice_calculator"` with `awnc_action` = `calculate` (first use)
+- `event: "aw_notice_calculator"` with `awnc_action` = `calculate`, sent once for each part used: `awnc_part` = `shared`, `notice_end` or `resign_by`
 - Also `awnc_audience` and `awnc_notice`.
 
 Add a GTM trigger on the custom event `aw_notice_calculator` to send these to GA4.
